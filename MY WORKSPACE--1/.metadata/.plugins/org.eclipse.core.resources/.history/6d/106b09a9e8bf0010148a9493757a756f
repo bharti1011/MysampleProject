@@ -1,0 +1,16 @@
+package org.sample;
+
+import org.junit.BeforeClass;
+import org.openqa.selenium.WebDriver;
+
+public class Junit_Baseclass extends BaseClass {
+	
+	public static WebDriver driver;
+	@BeforeClass
+	public static void beforeClass() {
+		browserLaunch("chrome");
+		implicitlyWait(20);
+		System.out.println("Before Class");
+	}
+
+}

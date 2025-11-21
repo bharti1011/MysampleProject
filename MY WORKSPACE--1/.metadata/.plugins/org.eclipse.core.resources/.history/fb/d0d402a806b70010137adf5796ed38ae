@@ -1,0 +1,43 @@
+package org.selenium;
+
+import java.time.Duration;
+import java.util.Set;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class WindowsHandling {
+	public static void main(String[] args) throws InterruptedException {
+		WebDriver driver = new ChromeDriver();
+		driver.get("https://www.amazon.com/");
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
+		
+		WebElement search = driver.findElement(By.xpath("//input[@type='text']"));
+		search.sendKeys("iphone X", Keys.ENTER);
+		
+		WebElement iphone = driver.findElement(By.xpath("//span[text()='Apple iPhone SE 3rd Gen, 64GB, Starlight - Unlocked (Renewed)']"));
+		iphone.click();
+		
+		//Fetch the window ID's
+		
+		String parentid = driver.getWindowHandle();
+		System.out.println(parentid);
+		
+		Set<String> allID = driver.getWindowHandles();
+		System.out.println(allID);
+		
+		//Switching to parent window
+		
+		Thread.sleep(2000);
+		driver.switchTo().window(parentid);
+		
+		
+		
+		
+	}
+
+}

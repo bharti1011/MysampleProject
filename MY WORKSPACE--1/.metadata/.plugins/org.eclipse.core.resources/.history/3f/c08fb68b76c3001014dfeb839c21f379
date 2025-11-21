@@ -1,0 +1,38 @@
+package org.pom;
+
+import org.baseclass.BaseClass;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class Adact_login extends BaseClass {
+
+	public Adact_login(WebDriver driver) {
+		super(driver);
+	}
+	
+	//Locators
+	
+	@FindBy(name= "username")
+	private WebElement uname;
+	
+	@FindBy(name= "password")
+	private WebElement pass;
+	
+	@FindBy(name= "login")
+	private WebElement loginbtn;
+	
+	//Action methods
+	public WebElement Uname() {
+		return uname;
+	}
+	public WebElement Pass() {
+		return pass;
+	}
+	public WebElement LoginBtn() {
+		return loginbtn;
+	}
+	
+	
+
+}

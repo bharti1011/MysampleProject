@@ -1,0 +1,49 @@
+package org.sample;
+
+import java.util.Date;
+
+import org.base.BaseClass;
+import org.openqa.selenium.WebDriver;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+
+public class SampleLogin extends BaseClass {
+	public SampleLogin() {
+		super(driver);
+	}
+	@BeforeClass
+	private void beforeClass() {
+		System.out.println("Before class");
+	}
+	@BeforeMethod
+	private void beforeMethod() {
+		Date d = new Date();
+		System.out.println("Starting time: "+d);
+	}
+	@AfterClass
+	private void afterClass() {
+		System.out.println("After class");
+	}
+	@AfterMethod
+	private void afterMethod() {
+		Date d = new Date();
+		System.out.println("Ending time: "+d);
+	}
+	@Test
+	private void test1() {
+		//registration
+		System.out.println("Registration successful");
+	}
+	
+	@Test
+	private void test2() {
+		//login
+		//Hard asset --> static methods
+		urlLaunch("https://www.facebook.com/");
+		
+	}
+
+}

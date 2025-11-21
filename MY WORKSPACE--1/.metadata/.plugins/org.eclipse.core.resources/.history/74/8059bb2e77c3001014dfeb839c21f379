@@ -1,0 +1,71 @@
+package org.pom;
+
+import org.baseclass.BaseClass;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class Search_hotel  extends BaseClass {
+
+	public Search_hotel(WebDriver driver) {
+		super(driver);
+	}
+	
+	//Locators
+	@FindBy(name="location")
+	private WebElement location;
+	
+	@FindBy(name= "hotels")
+	private WebElement hotelsearch;
+	
+	@FindBy(name= "room_type")
+	private WebElement roomtype;
+	
+	@FindBy(name= "room_nos")
+	private WebElement room;
+	
+	@FindBy(name= "datepick_in")
+	private WebElement checkin;
+	
+	@FindBy(name="datepick_out")
+	private WebElement checkout;
+	
+	@FindBy(name= "adult_room")
+	private WebElement adult;
+	
+	@FindBy(name= "child_room")
+	private WebElement child;
+	
+	@FindBy(name= "Submit")
+	private WebElement searchbtn;
+	
+	//Action methods
+	
+	public WebElement SearchLocation() {
+		return location;
+	}
+	public WebElement SearchHotel() {
+		return hotelsearch;
+	}
+	public WebElement RoomType() {
+		return roomtype;
+	}
+	public WebElement NoOfRooms() {
+		return room;
+	}
+	public WebElement CheckIn() {
+		return checkin;
+	}
+	public WebElement CheckOut() {
+		return checkout;
+	}
+	public WebElement Adult() {
+		return adult;
+	}
+	public WebElement Child() {
+		return child;
+	}
+	public WebElement SearchButton() {
+		return searchbtn;
+	}
+}

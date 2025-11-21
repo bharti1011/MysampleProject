@@ -1,0 +1,21 @@
+package org.pom;
+
+import org.baseclass.BaseClass;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class confirmPage extends BaseClass {
+
+	public confirm_page(WebDriver driver) {
+		super(driver);
+	}
+	
+	@FindBy(name= "order_no")
+	private WebElement orderno;
+	
+	public WebElement Orderprint() {
+		return orderno;
+	}
+
+}

@@ -1,0 +1,16 @@
+package org.suite;
+
+import org.junit.Test;
+
+import junit.framework.Assert;
+public class A {
+	@Test
+	public void Test1() {
+		System.out.println("Test A1");
+	}
+	public void Test2() {
+		Assert.assertTrue("Verify username", false);
+		System.out.println("Test A2");
+	}
+
+}

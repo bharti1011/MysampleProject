@@ -1,0 +1,94 @@
+package org.sample;
+
+import java.util.Date;
+
+import org.baseclass.BaseClass;
+import org.junit.After;
+import org.junit.AfterClass;
+import org.junit.Before;
+import org.junit.BeforeClass;
+import org.junit.Test;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.Select;
+import org.pom.Adact_login;
+import org.pom.Search_hotel;
+
+public class Adact_Base extends BaseClass {
+
+	public Adact_Base() {
+		super(driver);
+	}
+	
+	public static WebDriver driver;
+	@BeforeClass
+	public static void beforeClass() {
+		launchBrowser("chrome");
+		implicitlyWait(20);
+		System.out.println("Before Class");	
+	}
+	@AfterClass
+	public static void afterClass() {
+		quitBrowser();
+		System.out.println("After class");
+	}
+	@Before
+	public void before() {
+		Date d= new Date();
+		System.out.println("Starting time: "+d);
+	}
+	@After
+	public void after() {
+		Date d = new Date();
+		System.out.println("Ending time: "+d);
+	}
+//	@Test
+//	public void test1() throws InterruptedException {
+//		//registration
+//		urlLaunch("https://adactinhotelapp.com/");
+//		Adact_reg reg = new Adact_reg();
+//		click(reg.RegBtn());
+//		sendKeys(reg.UserName(), "Bharthee");
+//		sendKeys(reg.Password(), "123456");
+//		sendKeys(reg.ConfirmPassword(), "123456");
+//		sendKeys(reg.FullName(), "bharthi");
+//		sendKeys(reg.Email(), "bharathi.r278@gmail.com");
+//		Thread.sleep(7000);
+//		click(reg.Terms());
+//		click(reg.SubmitBtn());
+//		click(reg.LoginBtn());
+//		System.out.println("Testcase 1 executed successfully");	
+//	}
+	@Test
+	public void test2() {
+		//login
+		urlLaunch("https://adactinhotelapp.com/");
+		Adact_login l = new Adact_login();
+		sendKeys(l.Uname(), "Dhrishith01");
+		sendKeys(l.Pass(), "123456");
+		click(l.LoginBtn());
+		System.out.println("Testcase 2 executed successfully");	
+
+	}
+	@Test
+	public void test3() {
+		//search hotel
+		urlLaunch("https://adactinhotelapp.com/");
+		Search_hotel sh = new Search_hotel();
+		Select s1 = new Select(location);
+		s1.selectByIndex(5);
+		
+	}
+//	@Test
+//	public void test4() {
+//		//Book hotel
+//		urlLaunch("https://adactinhotelapp.com/");
+//		Book_hotel b = new Book_hotel();
+//		sendKeys(b.Fname(), "Rishi");
+//		sendKeys(b.Lname(), "Dinesh");
+//		sendKeys(b.Address(), "Chennai");
+//		sendKeys(b.CreditNum(), "12345678912345");
+//		sendKeys(b.CcType(), "visa");
+//		sendKeys(b.Cvv(), "213");
+//		System.out.println("Testcase 4 executed successfully");
+//		
+	}
